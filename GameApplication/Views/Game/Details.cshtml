@@ -1,0 +1,69 @@
+﻿@model GameApplication.Models.Game
+@{
+    ViewBag.Title = @Model.title;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@Model.title - FreeToGame Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="bg-[#EEEEEE] text-[#1D1616] font-sans">
+
+    <div class="container mx-auto px-6 py-10">
+        <div class="flex flex-col md:flex-row gap-10 bg-white shadow-lg rounded-2xl p-8 border border-gray-200">
+
+            <div class="md:w-1/2 flex justify-center items-center">
+                <img src="@Model.thumbnail" alt="@Model.title"
+                     class="rounded-xl shadow-md w-full md:w-4/5 object-cover transition-transform hover:scale-105 duration-300" />
+            </div>
+
+            <div class="md:w-1/2 flex flex-col justify-between">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight flex items-center gap-2" style="color:#8E1616;">
+                        <span class="material-icons text-[#D84040]">sports_esports</span> @Model.title
+                    </h1>
+
+                    <p class="text-base text-gray-700 leading-relaxed mb-6">@Model.short_description</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-sm sm:text-base">
+                        <p class="flex items-center gap-2"><span class="material-icons text-[#D84040] text-lg">category</span><strong>Genre:</strong> @Model.genre</p>
+                        <p class="flex items-center gap-2"><span class="material-icons text-[#D84040] text-lg">computer</span><strong>Platform:</strong> @Model.platform</p>
+                        <p class="flex items-center gap-2"><span class="material-icons text-[#D84040] text-lg">apartment</span><strong>Publisher:</strong> @Model.publisher</p>
+                        <p class="flex items-center gap-2"><span class="material-icons text-[#D84040] text-lg">construction</span><strong>Developer:</strong> @Model.developer</p>
+                        <p class="flex items-center gap-2"><span class="material-icons text-[#D84040] text-lg">event</span><strong>Release:</strong> @Model.release_date</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 flex-wrap">
+                    <a href="@Model.game_url" target="_blank"
+                       class="flex items-center gap-2 px-6 py-3 text-lg font-semibold text-white rounded-lg transition-transform hover:scale-105 duration-300 shadow-md"
+                       style="background-color:#D84040;">
+                        <span class="material-icons text-white">play_arrow</span> Play Now
+                    </a>
+
+                    <a href="@Url.Action("Index", "Game")"
+                       class="flex items-center gap-2 px-6 py-3 text-lg font-semibold text-[#1D1616] bg-[#EEEEEE] border border-[#8E1616] rounded-lg transition hover:bg-[#8E1616] hover:text-white duration-300 shadow-sm">
+                        <span class="material-icons">arrow_back</span> Back to Games
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-12 bg-white p-8 rounded-2xl shadow-md border border-gray-200">
+            <h2 class="text-2xl font-bold mb-4 flex items-center gap-2" style="color:#8E1616;">
+                <span class="material-icons text-[#D84040]">info</span> About the Game
+            </h2>
+            <p class="text-gray-700 leading-relaxed text-base">
+                Dive into an exciting world of free-to-play action and adventure. Enjoy immersive gameplay, stunning visuals,
+                and unique mechanics crafted by talented developers. Discover, play, and share your favorite titles — all for free.
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>

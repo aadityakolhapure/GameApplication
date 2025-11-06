@@ -1,0 +1,126 @@
+﻿@{
+    ViewBag.Title = "FreeToGame Explorer";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FreeToGame Explorer - Home</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <style>
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url('https://images.unsplash.com/photo-1529154691717-3306083d869e?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=1170');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+       
+
+        .animate-fadeIn { animation: fadeIn 1s ease-out forwards; }
+        .animate-slideLeft { animation: slideLeft 1.2s ease-out forwards; }
+        .animate-slideRight { animation: slideRight 1.2s ease-out forwards; }
+
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+
+<body class="bg-[#EEEEEE] text-[#1D1616] font-sans overflow-x-hidden">
+
+    <!-- Hero Section -->
+    <section class="hero-bg relative h-[90vh] flex flex-col justify-center items-center text-center text-white px-6">
+        <div class="relative z-10 space-y-6 animate-fadeIn">
+            <h1 class="text-5xl sm:text-6xl font-extrabold tracking-wide drop-shadow-lg">
+                🎮 FreeToGame Explorer
+            </h1>
+            <p class="max-w-2xl mx-auto text-lg sm:text-xl opacity-90 leading-relaxed">
+                Discover and explore hundreds of free-to-play games from across platforms — all in one place.
+            </p>
+            <a href="@Url.Action("Index", "Game")"
+               class="inline-flex items-center gap-2 px-8 py-3 bg-white text-[#8E1616] font-bold text-lg rounded-full shadow-xl hover:scale-110 hover:bg-[#EEEEEE] transition-transform duration-300">
+                <span class="material-icons">sports_esports</span> Explore Games
+            </a>
+        </div>
+        <div class="absolute bottom-6 animate-bounce">
+            <span class="material-icons text-white text-3xl">expand_more</span>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 px-6 bg-white text-center">
+        <h2 class="text-3xl sm:text-4xl font-extrabold mb-12" style="color:#8E1616;">Why Choose FreeToGame Explorer?</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+            <div class="bg-[#EEEEEE] p-8 rounded-2xl shadow-md hover:shadow-2xl transition duration-300 transform hover:-translate-y-2">
+                <span class="material-icons text-[#D84040] text-5xl mb-4">videogame_asset</span>
+                <h3 class="text-xl font-semibold mb-2">400+ Free Games</h3>
+                <p class="text-gray-700">Access a large collection of free-to-play titles updated regularly.</p>
+            </div>
+            <div class="bg-[#EEEEEE] p-8 rounded-2xl shadow-md hover:shadow-2xl transition duration-300 transform hover:-translate-y-2">
+                <span class="material-icons text-[#D84040] text-5xl mb-4">cloud_done</span>
+                <h3 class="text-xl font-semibold mb-2">No Sign-up Needed</h3>
+                <p class="text-gray-700">Start exploring right away — no account or key required.</p>
+            </div>
+            <div class="bg-[#EEEEEE] p-8 rounded-2xl shadow-md hover:shadow-2xl transition duration-300 transform hover:-translate-y-2">
+                <span class="material-icons text-[#D84040] text-5xl mb-4">language</span>
+                <h3 class="text-xl font-semibold mb-2">Multi-Platform</h3>
+                <p class="text-gray-700">Discover games for PC, browser, or cross-platform experiences.</p>
+            </div>
+            <div class="bg-[#EEEEEE] p-8 rounded-2xl shadow-md hover:shadow-2xl transition duration-300 transform hover:-translate-y-2">
+                <span class="material-icons text-[#D84040] text-5xl mb-4">auto_awesome</span>
+                <h3 class="text-xl font-semibold mb-2">Smart Filters</h3>
+                <p class="text-gray-700">Find games by genre, platform, and popularity instantly.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-16 px-6 bg-[#EEEEEE]">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-10">
+            <div class="md:w-1/2 animate-slideLeft">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIXOLff2nhcAknGNB4dAezMGeoYqK2HffDfQ&s" alt="Gaming"
+                     class="w-full rounded-2xl shadow-xl hover:scale-105 transition-transform duration-300" />
+            </div>
+            <div class="md:w-1/2 space-y-6 animate-slideRight">
+                <h2 class="text-3xl font-extrabold" style="color:#8E1616;">Discover the World of Free Games</h2>
+                <p class="text-gray-700 text-lg leading-relaxed">
+                    FreeToGame Explorer connects you to an ever-growing database of amazing free-to-play games. Whether
+                    you’re into shooters, MMOs, or strategy — we’ve got it covered.
+                </p>
+                <a href="@Url.Action("Index", "Game")"
+                   class="inline-flex items-center gap-2 px-6 py-3 bg-[#8E1616] text-white font-semibold rounded-full shadow-md hover:scale-105 hover:bg-[#D84040] transition-transform duration-300">
+                    <span class="material-icons">explore</span> Start Exploring
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-6 text-center bg-gradient-to-r from-[#8E1616] to-[#D84040] text-white">
+        <h2 class="text-4xl font-extrabold mb-6">Start Your Free Gaming Journey</h2>
+        <p class="max-w-2xl mx-auto text-lg mb-10 opacity-90">
+            Experience high-quality free-to-play games — no barriers, no limits. Explore, play, and enjoy!
+        </p>
+        <a href="@Url.Action("Index", "Game")"
+           class="inline-flex items-center gap-2 px-10 py-4 bg-white text-[#8E1616] text-lg font-bold rounded-full shadow-lg hover:scale-110 transition-transform duration-300">
+            <span class="material-icons">rocket_launch</span> Get Started
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1D1616] text-[#EEEEEE] py-8 text-center">
+        <p class="text-sm">&copy; 2025 FreeToGame Explorer | Built by Aaditya Kolhapure</p>
+        <div class="flex justify-center gap-6 mt-3">
+            <span class="material-icons text-[#D84040] cursor-pointer hover:scale-110 transition">favorite</span>
+            <span class="material-icons text-[#D84040] cursor-pointer hover:scale-110 transition">sports_esports</span>
+            <span class="material-icons text-[#D84040] cursor-pointer hover:scale-110 transition">bolt</span>
+        </div>
+    </footer>
+</body>
+</html>
